@@ -1,3 +1,33 @@
+# cli_tool
+
+Minimal Python CLI with two commands: `greet` and `add`.
+
+Installation
+
+```bash
+python -m pip install -e .
+```
+
+Usage
+
+```bash
+# run via entrypoint
+cli-tool greet --name Mark
+
+# or with python
+python -m cli_tool greet --name Mark
+```
+
+Run tests
+
+```bash
+python -m pip install pytest
+pytest -q
+```
+
+License
+
+This project is licensed under the MIT License - see the `LICENSE` file for details.
 # cli_tool — Minimal Python CLI
 
 Small demo CLI with two commands:
