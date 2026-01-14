@@ -1,4 +1,5 @@
 """CLI implementation for the simple demo tool."""
+
 from __future__ import annotations
 
 import argparse
@@ -24,11 +25,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_greet = sub.add_parser("greet", help="Greet someone")
-    p_greet.add_argument("name", help="Name to greet")
+    p_greet.add_argument("name", nargs="?", help="Name to greet")
+    p_greet.add_argument("--name", "-n", dest="name", help="Name to greet")
     p_greet.add_argument("--caps", action="store_true", help="Uppercase greeting")
 
     p_add = sub.add_parser("add", help="Sum numbers")
-    p_add.add_argument("numbers", nargs='+', type=float, help="Numbers to sum")
+    p_add.add_argument("numbers", nargs="+", type=float, help="Numbers to sum")
 
     return parser
 
@@ -38,6 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "greet":
+        if not args.name:
+            parser.error("the greet command requires a name (positional or --name)")
         print(do_greet(args.name, args.caps))
         return 0
 
