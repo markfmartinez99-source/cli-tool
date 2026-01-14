@@ -1,3 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Pytest
+.pytest_cache/
+
+# Editor
+.vscode/
+*.swp
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Distribution
+pip-wheel-metadata/
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
